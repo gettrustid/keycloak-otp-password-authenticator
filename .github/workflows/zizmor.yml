@@ -59,7 +59,7 @@ jobs:
         # The official zizmor-action handles SARIF emission and (with
         # min-severity) fail-on-finding behavior. `min_severity: none` is the
         # audit-mode default; flip to `high` or `error` after noise baseline.
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           min-severity: none
           # SARIF emission is on by default and the action handles upload
@@ -73,7 +73,7 @@ jobs:
       - name: Upload zizmor SARIF to GHAS Security tab
         # Action writes results.sarif in workspace root when SARIF is enabled.
         if: always() && hashFiles('results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: results.sarif
           category: zizmor
