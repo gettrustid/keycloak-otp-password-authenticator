@@ -53,7 +53,7 @@ jobs:
         # --only-verified: finding reaches the SARIF output only if the
         # detected secret authenticates against its service's API live. This
         # is the gate signal — avoids blocking PRs on dead/rotated tokens.
-        uses: trufflesecurity/trufflehog@3bd2b5887eb0efb8fa18bfd1d296032924e4ffdc # v3.99.9
+        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # v3.100.2
         id: trufflehog_verified
         with:
           # Action infers base/head from event context (pull_request vs push
@@ -70,7 +70,7 @@ jobs:
         # Second pass includes unverified findings for visibility. Reports
         # into a different SARIF category so verified vs unverified are
         # queryable separately in GHAS. Does NOT affect merge gate.
-        uses: trufflesecurity/trufflehog@3bd2b5887eb0efb8fa18bfd1d296032924e4ffdc # v3.99.9
+        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # v3.100.2
         id: trufflehog_all
         with:
           # See note above re: --no-update duplication.
@@ -113,14 +113,14 @@ jobs:
 
       - name: Upload verified-finding SARIF to GHAS
         if: always()
-        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: sarif-out/trufflehog-verified.sarif
           category: trufflehog-verified
 
       - name: Upload all-finding SARIF to GHAS
         if: always()
-        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3.39.5
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: sarif-out/trufflehog-all.sarif
           category: trufflehog-all
