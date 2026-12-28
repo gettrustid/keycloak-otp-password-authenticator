@@ -39,7 +39,7 @@ jobs:
         # MUST be first step of the job per Harden-Runner docs — the eBPF
         # probe is attached at this point and all subsequent egress is
         # monitored.
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           # egress-policy: audit → log all egress, do not block
           # egress-policy: block → fail step on egress not in allowed-endpoints
